@@ -1,0 +1,49 @@
+{
+  "containers": [
+    {
+      "type": "window",
+      "header": "test",
+      "contents": [
+        [{"text": "이것은 "}, {"button": "ssui"}, {"text": " 샘플 테스트입니다."}],
+        [{"text": "괄호 안의 문자열은 반전됩니다."}],
+        [],
+        [{"button": "테스트1"}, {"text": " "}, {"button": "테스트2"}],
+        [{"text": "이름: "}, {"edit": "___"}],
+        [{"text": "비번: "}, {"password": "***"}],
+        [],
+        [{"checkbox": true}, {"text": " xxx"}],
+        [{"radio": true}, {"text": " yyy"}],
+        [],
+        {"type": "box", "contents": [[{"button": "a1"}, {"text": " "}, {"button": "a2"}]]},
+        " | ",
+        {"type": "box", "contents": [[{"button": "a3"}, {"text": " "}, {"button": "a4"}]]}
+      ]
+    },
+    {
+      "type": "box",
+      "contents": [
+        [{"button": "a1"}, {"text": " "}, {"button": "a2"}],
+        [],
+        {
+          "type": "box",
+          "contents": [
+            [{"text": "왼쪽 단\n    "}, {"button": "a1"}, {"text": " "}, {"button": "a2"}]
+          ]
+        },
+        {"split": true, "left": {"type": "box", "contents": [[{"text": "왼쪽 단"}, {"button": "a1"}, {"button": "a2"}]]}, "right": {"type": "box", "contents": [[{"text": "오른쪽 단"}, {"button": "a3"}, {"button": "a4"}]]},
+        {
+          "type": "box",
+          "contents": [
+            [{"text": "오른쪽 단\n    "}, {"button": "a3"}, {"text": " "}, {"button": "a4"}]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "contents": [
+        [{"button": "a1"}, {"text": " "}, {"button": "a2"}]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scopeName": "source.ssui",
+  "patterns": [
+    {
+      "name": "keyword.ssui.splitbar",
+      "match": "---\\]\\s*\\|\\s*\\[---"
+    },
+    {
+      "name": "keyword.ssui.end",
+      "match": "(===]|---])"
+    },
+    {
+      "name": "keyword.ssui.window",
+      "match": "\\[==="
+    },
+    {
+      "name": "keyword.ssui.box",
+      "match": "\\[---"
+    },
+    {
+      "name": "keyword.ssui.editbox",
+      "match": "\\[_+\\]"
+    },
+    {
+      "name": "keyword.ssui.password",
+      "match": "\\[\\*+\\]"
+    },
+    {
+      "name": "keyword.ssui.checkbox",
+      "match": "\\[\\]"
+    },
+    {
+      "name": "keyword.ssui.radio",
+      "match": "\\(\\)"
+    },
+    {
+      "name": "keyword.ssui.bracket",
+      "match": "\\["
+    },
+    {
+      "name": "entity.name.function.ssui",
+      "match": "(?<=\\[)[^_\\*\\]]+(?=\\])"
+    },
+    {
+      "name": "keyword.ssui.bracket",
+      "match": "\\]"
+    }
+  ]
+}

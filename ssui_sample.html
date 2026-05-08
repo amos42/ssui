@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="src/preview.css?v=9">
+    <script src="dist/ssui.mjs?v=38"></script>
+</head>
+<body>
+  <pre class="ssui" id="test">
+    [=== test
+      이것은 [ssui] 샘플 테스트입니다.
+      괄호 안의 문자열은 반전됩니다.
+
+      [테스트1] [테스트2]
+      이름: [___]
+      비번: [***]
+
+      [] xxx
+      () yyy
+
+      [---
+        [a1] [a2]
+      ---] | [---
+        [a3] [a4]
+      ---]
+    ===]
+
+    [---
+      [a1] [a2]
+
+      [---
+        왼쪽 단
+        [a1] [a2]
+      ---]
+       |
+     [---
+        오른쪽 단
+        [a3] [a4]
+      ---]
+    ---]
+
+    [---
+      [a1] [a2]
+    ---]
+  </pre>
+
+  <script>
+    window.onload = function() {
+      try {
+        console.log('ssui defined:', typeof ssui !== 'undefined');
+        if (typeof ssui === 'undefined') {
+          alert('ssui is not defined!');
+          return;
+        }
+        const pre = document.getElementById('test');
+        const html = ssui.render(pre.textContent);
+        console.log('Rendered HTML:', html);
+        pre.innerHTML = html;
+      } catch(e) {
+        console.error(e);
+        alert('Error: ' + e);
+        document.body.innerHTML = '<pre style="color:red">'+e+'</pre>';
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSUI Preview</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        
+        .ssui-window {
+            background: white;
+            border: 2px solid #333;
+            border-radius: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .ssui-window-header {
+            background: #333;
+            color: white;
+            padding: 8px 16px;
+            font-weight: bold;
+        }
+        
+        .ssui-window-content, .ssui-box-content {
+            padding: 16px;
+        }
+        
+        .ssui-box {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 8px 0;
+            padding: 8px;
+        }
+        
+        .ssui-button {
+            background: #4a90d9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .ssui-button:hover {
+            background: #357abd;
+        }
+        
+        .ssui-edit-box, .ssui-password-box {
+            background: #f9f9f9;
+        }
+        
+        .ssui-split-container {
+            display: flex;
+            gap: 16px;
+            margin: 8px 0;
+        }
+        
+        .ssui-split-part {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        pre.ssui {
+            display: none;
+        }
+        
+        h2 {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>SSUI Preview</h1>
+    
+    <h2>Sample 1: Window</h2>
+<pre class="ssui">
+[=== test
+  이것은 [ssui] 샘플 테스트입니다.
+  괄호 안의 문자열은 반전됩니다.
+
+  [테스트1] [테스트2]
+  이름: [___]
+  비번: [***]
+
+  [] xxx
+  () yyy
+===]
+</pre>
+    
+    <h2>Sample 2: Box with Split</h2>
+<pre class="ssui">
+[---
+  [a1] [a2]
+  
+  [---
+    왼쪽 단
+    [a1] [a2]
+  ---]
+  |
+  [---
+    오른쪽 단
+    [a3] [a4]
+  ---]
+---]
+</pre>
+    
+    <h2>Sample 3: Simple Box</h2>
+<pre class="ssui">
+[---
+  [a1] [a2]
+---]
+</pre>
+
+    <script type="module">
+        import { render, initialize } from './dist/ssui.mjs';
+        
+        // Test render function
+        const testText = `[=== test
+  이름: [___]
+  [] 동의
+  () 선택
+  [버튼1] [버튼2]
+===]
+
+[---
+  [a1] [a2]
+---]`;
+        
+        console.log('Testing render:');
+        const html = render(testText);
+        document.body.insertAdjacentHTML('beforeend', '<h2>Rendered Output</h2>');
+        document.body.insertAdjacentHTML('beforeend', html);
+        
+        // Also initialize pre.ssui elements
+        initialize();
+    </script>
+</body>
+</html>

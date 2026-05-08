@@ -1,0 +1,25 @@
+Ssui {
+  Document = (Container | EOL | ws)* any*
+
+  Container = Window | Box
+
+  Window = OpenW HeaderLine CR? Content CloseW
+
+  Box = OpenB Content CloseB
+
+  Content = (Split | Container | Line | EOL)*
+
+  Split = EOL* Container EOL* "|" EOL* Container EOL*
+
+  Line = (~EOL ~CloseW ~CloseB ~OpenW ~OpenB any)+
+
+  HeaderLine = (~EOL ~CloseW any)*
+
+  EOL = "\n"
+  CR = "\n"
+  CloseW = "===]"
+  CloseB = "---]"
+  OpenW = "[==="
+  OpenB = "[---"
+  ws = " " | "	"
+}

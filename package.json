@@ -1,0 +1,66 @@
+{
+  "name": "ssui-preview",
+  "displayName": "SSUI Markdown Preview",
+  "description": "Preview ssui code blocks in Markdown files",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "ssui",
+        "aliases": [
+          "SSUI"
+        ],
+        "extensions": [
+          ".ssui"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ssui",
+        "scopeName": "source.ssui",
+        "path": "./syntax/ssui.json"
+      },
+      {
+        "scopeName": "source.ssui.markdown",
+        "path": "./syntax/ssui-md.json",
+        "injectTo": [
+          "text.html.markdown"
+        ]
+      }
+    ],
+    "markdown.markdownItPlugins": true,
+    "markdown.previewStyles": [
+      "./src/preview.css"
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node build.mjs",
+    "build:esm": "node build.mjs",
+    "compile": "tsc -p ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.70.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.0.0"
+  },
+  "publisher": "ssui-preview",
+  "extensionId": "ssui-preview.markdown",
+  "dependencies": {
+    "ohm-js": "^17.5.0",
+    "peggy": "^5.1.0"
+  }
+}

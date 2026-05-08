@@ -1,0 +1,50 @@
+{
+  "scopeName": "source.ssui.markdown",
+  "injectionSelector": "text.html.markdown",
+  "patterns": [
+    {
+      "match": "---]\\s*\\|\\s*\\[---",
+      "name": "keyword"
+    },
+    {
+      "match": "(===]|---])",
+      "name": "keyword"
+    },
+    {
+      "match": "\\[===",
+      "name": "keyword"
+    },
+    {
+      "match": "\\[---",
+      "name": "keyword"
+    },
+    {
+      "match": "\\[_+\\]",
+      "name": "keyword"
+    },
+    {
+      "match": "\\[\\*+\\]",
+      "name": "keyword"
+    },
+    {
+      "match": "\\[\\]",
+      "name": "keyword"
+    },
+    {
+      "match": "\\(\\)",
+      "name": "keyword"
+    },
+    {
+      "match": "\\[",
+      "name": "keyword"
+    },
+    {
+      "match": "(?<=\\[)[^_\\*\\]]+(?=\\])",
+      "name": "entity.name.function"
+    },
+    {
+      "match": "\\]",
+      "name": "keyword"
+    }
+  ]
+}
